@@ -52,15 +52,16 @@
   .inside { background: var(--paper); color: var(--ink); text-align: center;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             padding: 4% 7%; box-shadow: 0 14px 36px rgba(0,0,0,.35); }
-  .inside img { width: 17%; margin-bottom: 2.5%; }
-  .inside p  { margin: 0 0 .5em; font-size: calc(var(--w) * .035); line-height: 1.32; }
-  .inside .sign { font-weight: 700; color: #7a1f2b; margin: .2em 0 0; }
+  .inside img { width: 20%; margin-bottom: 4%; }
+  .inside p  { margin: 0 0 .5em; font-size: calc(var(--w) * .04); line-height: 1.35; }
+  .inside .sign { font-weight: 700; color: #7a1f2b; margin: .6em 0 0; }
 
   /* Horizontal seam: the cover hinges along its TOP edge and lifts up and over */
   .cover { transform-origin: top; transform-style: preserve-3d; transition: transform 1.4s cubic-bezier(.6,.05,.3,1); }
   .face { position: absolute; inset: 0; border-radius: 4px; backface-visibility: hidden; overflow: hidden; }
   .face.outer { background: #7a1f2b; }
   .face.outer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .face.inner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .face.inner { background: linear-gradient(#f1ede2, #e7e1d0); transform: rotateX(180deg);
                 box-shadow: inset 0 0 0 calc(var(--w) * .02) var(--paper); }
 
@@ -92,14 +93,12 @@
     <div class="card">
       <div class="inside">
         <img src="images/logo.png" alt="Horizon Maritime logo" onerror="this.remove()">
-        <p>The Horizon Maritime team wishes our employees, partners, friends and communities a safe and happy holiday season!</p>
-        <p>2026 has been a year of tremendous growth, achievement and new opportunities. We are grateful to everyone who has been part of our journey and contributed to our success. Thank you for your continued trust, dedication and support.</p>
-        <p>We look forward to building on this momentum and to an exciting and prosperous 2027!</p>
+        <p>2026 has been a year of tremendous growth, achievement and new opportunities. We are grateful to everyone who has been part of our journey and contributed to our success. We look forward to building on this momentum and to an exciting and prosperous 2027!</p>
         <p class="sign">Happy Holidays from all of us at Horizon Maritime!</p>
       </div>
       <div class="cover">
         <div class="face outer"><img src="images/cover.jpg" alt="Christmas card cover" onerror="this.remove()"></div>
-        <div class="face inner"></div>
+        <div class="face inner"><img src="images/inside-top.jpg" alt="Season’s greetings from Horizon Maritime" onerror="this.remove()"></div>
       </div>
     </div>
   </div>
