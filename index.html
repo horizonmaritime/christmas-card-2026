@@ -15,7 +15,7 @@
     --gold: #c9a24b;     /* seal and accents */
     --paper: #fbfaf6;    /* card inside */
     --ink: #26302e;      /* text */
-    --w: min(74vw, 50vh, 460px); /* card width; everything scales from this */
+    --w: min(74vw, 42vh, 460px); /* card width; everything scales from this */
     --font: "Cormorant Garamond", Georgia, serif;
   }
   * { box-sizing: border-box; }
@@ -53,8 +53,8 @@
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             padding: 4% 7%; box-shadow: 0 14px 36px rgba(0,0,0,.35); }
   .inside img { width: 20%; margin-bottom: 4%; }
-  .inside p  { margin: 0 0 .5em; font-size: calc(var(--w) * .04); line-height: 1.35; }
-  .inside .sign { font-weight: 700; color: #7a1f2b; margin: .6em 0 0; }
+  .inside p  { margin: 0 0 .5em; font-size: calc(var(--w) * .042); line-height: 1.35; }
+  .inside .greet { font-weight: 700; color: #7a1f2b; font-size: calc(var(--w) * .052); margin: 0 0 .6em; }
 
   /* Horizontal seam: the cover hinges along its TOP edge and lifts up and over */
   .cover { transform-origin: top; transform-style: preserve-3d; transition: transform 1.4s cubic-bezier(.6,.05,.3,1); }
@@ -68,7 +68,7 @@
   /* States, applied in order by the script */
   .scene.flap-open .flap { transform: rotateX(180deg); z-index: 0; }
   .scene.flap-open .seal { opacity: 0; }
-  .scene.out  .cardwrap { --ty: calc(var(--w) * -.55); }
+  .scene.out  .cardwrap { --ty: calc(var(--w) * -.8); }
   .scene.free .cardwrap { z-index: 6; --ty: 0px; --s: 1.1; }
   .scene.free .env, .scene.free .seal { translate: 0 60%; opacity: 0; }
   .scene.ready .cardwrap { cursor: pointer; }
@@ -93,8 +93,9 @@
     <div class="card">
       <div class="inside">
         <img src="images/logo.png" alt="Horizon Maritime logo" onerror="this.remove()">
-        <p>2026 has been a year of tremendous growth, achievement and new opportunities. We are grateful to everyone who has been part of our journey and contributed to our success. We look forward to building on this momentum and to an exciting and prosperous 2027!</p>
-        <p class="sign">Happy Holidays from all of us at Horizon Maritime!</p>
+        <p class="greet">Happy Holidays from all of us at Horizon Maritime!</p>
+        <p>Thank you to everyone who made 2026 a year of growth, achievement and opportunity. We are grateful for your continued trust, dedication and support.</p>
+        <p>We look forward to an exciting and prosperous 2027!</p>
       </div>
       <div class="cover">
         <div class="face outer"><img src="images/cover.jpg" alt="Christmas card cover" onerror="this.remove()"></div>
@@ -120,9 +121,9 @@
       busy = true; hint.textContent = '';
       scene.classList.add('flap-open');
       setTimeout(() => scene.classList.add('out'), 800);
-      setTimeout(() => scene.classList.add('free'), 1900);
+      setTimeout(() => scene.classList.add('free'), 2000);
       setTimeout(() => { scene.classList.add('ready'); hint.textContent = 'Tap the card to open it';
-                         stage = 1; busy = false; }, 3100);
+                         stage = 1; busy = false; }, 3200);
     } else {                                 // 4. card opens and closes along the top seam
       const open = scene.classList.toggle('open');
       hint.textContent = open ? '' : 'Tap the card to open it';
